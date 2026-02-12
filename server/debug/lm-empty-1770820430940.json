@@ -1,0 +1,25 @@
+{
+  "id": "chatcmpl-3alvt5rqvhqfj0t13ed2ye",
+  "object": "chat.completion",
+  "created": 1770820429,
+  "model": "qwen2.5-14b-instruct-1m",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": []
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 267,
+    "completion_tokens": 1,
+    "total_tokens": 268
+  },
+  "stats": {},
+  "system_fingerprint": "qwen2.5-14b-instruct-1m"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "proyecto-ia-llm-autonomo",
+  "private": true,
+  "version": "1.0.0",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "dev": "concurrently -n SERVER,CLIENT -c auto \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "ask": "node scripts/ask.mjs",
+    "ask:new": "node -e \"require('fs').writeFileSync('.conversation','')\" && echo \"Nueva conversación lista\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}

@@ -1,0 +1,20 @@
+name: Proyecto IA LLM Autonomo
+version: 1.0.0
+schema: v1
+
+models:
+  - name: Qwen Local (LM Studio)
+    provider: openai
+    model: qwen2.5-14b-instruct-1m
+    apiBase: http://localhost:1234/v1
+    apiKey: lm-studio
+    roles:
+      - chat
+      - edit
+      - apply
+
+autocomplete:
+  enabled: false
+
+mcp:
+  enabled: false

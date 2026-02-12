@@ -1,0 +1,38 @@
+import { randomUUID } from "node:crypto";
+import { getDb } from "./db.js";
+export function upsertNote(conversation_id, key, value) {
+    const db = getDb();
+    const now = new Date().toISOString();
+    // SQLite UPSERT por UNIQUE(conversation_id, key)
+    const id = randomUUID();
+    db.prepare(`
+    INSERT INTO notes (id, conversation_id, key, value, updated_at)
+    VALUES (?, ?, ?, ?, ?)
+    ON CONFLICT(conversation_id, key)
+    DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at
+  `).run(id, conversation_id, key, value, now);
+    return { conversation_id, key, value, updated_at: now };
+}
+export function listNotes(conversation_id, limit = 100) {
+    const db = getDb();
+    return db
+        .prepare(`
+      SELECT id, conversation_id, key, value, updated_at
+      FROM notes
+      WHERE conversation_id = ?
+      ORDER BY updated_at DESC
+      LIMIT ?
+    `)
+        .all(conversation_id, limit);
+}
+export function getNote(conversation_id, key) {
+    const db = getDb();
+    return db
+        .prepare(`
+      SELECT id, conversation_id, key, value, updated_at
+      FROM notes
+      WHERE conversation_id = ? AND key = ?
+      LIMIT 1
+    `)
+        .get(conversation_id, key);
+}
